@@ -33,3 +33,70 @@ A single USB port is used to connect to the LIDAR using the LIDAR's serial to US
 The LIDAR is the LD19 from LDRobot : by default it acquires the distance and intensity of 4500 points per second with a rotation rate of 10Hz. The microUSB cable is connected from the converter to the raspberry pi. The LIDAR is powered by the 5V rail of the raspberry pi.
 
 ![ld19WithConverter](./images/ld19WithConverter.jpg)
+
+
+
+## Motor control section
+
+Currently, 1/4 steps, 1/256 interpolation, and stealshop configuration for the stepper drivers seams to be a good compromise. The only problem is that CFG2 pin needs to be floating (open) for that configuration according to the following table : 
+
+| CFG2 | CFG1 | Steps | Interpolation |     Mode    |
+|:----:|:----:|:-----:|:-------------:|:-----------:|
+|  GND |  GND |   1   |       -       | spreadCycle |
+|  GND |  VIO |  1/2  |       -       | spreadCycle |
+|  GND | OPEN |  1/2  |     1/256     | spreadCycle |
+|  VIO |  GND |  1/4  |       -       | spreadCycle |
+|  VIO | OPEN |  1/4  |     1/256     | spreadCycle |
+| OPEN |  VIO |  1/4  |     1/256     | stealthChop |
+|  VIO |  VIO |  1/16 |       -       | spreadCycle |
+| OPEN |  GND |  1/16 |     1/256     | spreadCycle |
+| OPEN | OPEN |  1/16 |     1/256     | stealthChop |
+
+
+A simple test was performed to validate that all the functions were working.
+```c++
+#include <stdio.h>
+
+#define PIN_ENABLE 2
+#define PIN_CFG0 19
+#define PIN_CFG1 16
+#define PIN_CFG2 17
+#define PIN_CFG3 18
+
+/* stepper 1*/
+#define PIN_STEP_4 15
+#define PIN_DIR_4 14
+
+int main(){
+
+}
+```
+
+
+## The bodges
+
+Multiple bodges, or fixes, needed to be done in order for the PCB to work as expected.
+
+### Power Module
+
+An incorrect footprint used during design for the 5V uninterupted power rail needed fixing : The ground and trim pins were reversed. In order to solve the mistake, the trim pin was cut on the power module, kapton tape was used to isolate the remaining pin, and the module was soldered back. A wire was used to connect the GND pin of the module to a nearby ground connection on the PCB.
+
+**INSERT PHOTO OF THE BODGE WIRE**
+
+### Stepper driver power sequence
+
+A specific power sequence was needed for the TMC2100 drivers used : 
+according to some documentation, the VIO pin had to always be powered after the VM pin. Otherwise, a large current could be fed frm VIO to the motor, damaging the VIO power supply.
+
+The fix that was conceived was : 
+- to cut the VIO trace coming from the propulsion raspberry pi pico
+- solder A 3.3V linear regulator (The **INSERT REGULATOR** was used) that is powered by VM directly.
+
+As a result, VIO could only be high when VM was also high.
+Here is a photo of the bodge : 
+
+**INSERT PHOTO OF THE UPCOMING FIX**
+
+### Wrong footprints for the connectors : 
+
+Self explanatory, the footprints of all the PH connectors were no the ones we are used to using. We usually use the XXX but the footprints were the XXX.
