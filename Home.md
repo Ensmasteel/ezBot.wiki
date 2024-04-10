@@ -3,3 +3,4 @@ This is the Wiki used to document the development process of the ezBot robot. Th
 Welcome to the ezBot wiki!
 
 This wiki is used for documenting how the project is done.
+
