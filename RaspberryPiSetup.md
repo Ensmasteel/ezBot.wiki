@@ -7,7 +7,7 @@ To run ROS2 on the raspberry pi 4, the following steps were taken :
 
 ## Choice and installation of the OS
 
-As we do not need a desktop environment ont the raspberry embeded in the robot's electronics, we chose to install Ubuntu Server 22.04 64bits : 
+As we do not need a desktop environment ont the raspberry embedded in the robot's electronics, we chose to install Ubuntu Server 22.04 64bits : 
 - Ubuntu was chosen because it is both well supported on the raspberry pi and for ROS2
 - 22.04 was the latest LTS version at the time of the installation
 - 64 bits was chosen for the increased performance
@@ -36,7 +36,7 @@ dtoverlay=uart1
 
 ## Installation of ROS2
 
-Once the SD card is flashed and isnerted in the raspberry pi, we can connect to it using ssh :
+Once the SD card is flashed and inserted in the raspberry pi, we can connect to it using ssh :
 ```bash
 ssh ezbot@raspi.local
 ```
