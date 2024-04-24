@@ -68,6 +68,33 @@ git clone -b ezBot-ROS_ws --depth 1 https://github.com/ensmasteel/ezBot
 
 # Other dependencies
 
+For serial communication : 
 ```bash
 sudo apt install libserial-dev
+```
+
+For xacro :
+```bash
+sudo apt install ros-humble-xacro
+```
+For the game controller : 
+```bash
+sudo apt install ros-humble-joy
+```
+
+
+to launch the main launch file with the log_level variable set to INFO 
+```bash
+ros2 launch ezbot_descr_simul real_robot.launch.py log_level:=INFO
+```
+
+`nav2-util` and `libudev-dev` seems to be necessary for the lidar module tow work
+```bash
+sudo apt install ros-humble-nav2-util libudev-dev
+```
+
+
+To create a  virtual serial port for testing :
+```bash
+socat -d -d pty,raw,echo=0 pty,raw,echo=0
 ```
