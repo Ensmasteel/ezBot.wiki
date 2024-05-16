@@ -25,12 +25,21 @@ The following parameters were changed before flashing :
 - The ssh server was enabled
 
 ## Configuration of kernel settings
+
+### Serial configuratio
+
 As we want to use some serial interfaces on the raspberry pi, we need to enable them in the kernel settings. This was changed in the overlay file `/boot/firmware/usercfg.txt` by adding the following lines :
 ```
 dtoverlay=uart1 
 ```
 [comment]: <> (TODO : Was it uart1 or another one ?) 
 [comment]: <> (TODO : we also need to enable some I2C interface to talk to the IMU) 
+
+### I2C configuration
+```
+dtparam=i2c_arm=on
+```
+
 
 
 
@@ -97,4 +106,12 @@ sudo apt install ros-humble-nav2-util libudev-dev
 To create a  virtual serial port for testing :
 ```bash
 socat -d -d pty,raw,echo=0 pty,raw,echo=0
+```
+
+
+# region setting : 
+
+```bash
+in /boot/firmware/cmdline.txt add the following line : 
+cfg80211.regulatory=US
 ```
